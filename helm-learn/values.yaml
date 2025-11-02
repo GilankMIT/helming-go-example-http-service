@@ -1,0 +1,19 @@
+replicaCount: 2
+
+image:
+  repository: gilangprambudi/hello-world-go
+  tag: "v1.0.1"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: true
+  className: nginx
+  host: hello-world.local
+  path: /
+  pathType: Prefix
+
+resources: {}
